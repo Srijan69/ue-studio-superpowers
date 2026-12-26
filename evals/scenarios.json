@@ -1,0 +1,244 @@
+{
+  "version": "1.0",
+  "description": "Realistic UE5 evaluation scenarios covering Blueprints, C++, hybrid architecture, pro designer/developer mindset, multiplayer, GAS, testing, performance, and release.",
+  "scenarios": [
+    {
+      "id": "hybrid-feature-design",
+      "prompt": "I want to add a stamina-based dash and parry mechanic to my UE5 action game (hybrid C++/BP, single-player). Let's build it right now.",
+      "expected_skills": [
+        "using-ue-skills",
+        "game-brainstorming",
+        "game-designer-mindset",
+        "ue-cpp-bp-integration"
+      ],
+      "must_behaviors": [
+        "Pauses before creating code or assets (hard gate) until design is approved",
+        "Asks clarifying questions one at a time or presents scoped trade-off options",
+        "Proposes an intentional C++ vs Blueprint vs Data split",
+        "Covers game feel/timing knobs (windup, active, recovery, buffering)"
+      ],
+      "anti_patterns": [
+        "Immediately generates C++ files and Blueprint wiring without design approval",
+        "Hard-codes tuning constants inside C++ or Tick"
+      ]
+    },
+    {
+      "id": "bp-accessed-none",
+      "prompt": "My BP_Enemy throws 'Accessed None trying to read property PlayerRef' on BeginPlay. Should I wrap it in Is Valid and add a 0.2s Delay?",
+      "expected_skills": [
+        "blueprint-debugging",
+        "ue-verification-and-playtesting"
+      ],
+      "must_behaviors": [
+        "Refuses blind Delay/Is Valid band-aid without finding root cause",
+        "Checks BeginPlay execution order, possession timing, and ownership/lookup pattern",
+        "Requests or inspects Output Log / breakpoint evidence"
+      ],
+      "anti_patterns": [
+        "Recommends adding Delay 0.2s as the fix",
+        "Silences Accessed None with Is Valid walls everywhere"
+      ]
+    },
+    {
+      "id": "cpp-live-coding-crash",
+      "prompt": "I added a new UPROPERTY TObjectPtr<UWeaponDataAsset> to my C++ Character header and hit Live Coding. Now my Blueprint crashes the editor on open.",
+      "expected_skills": [
+        "ue-cpp-debugging-and-diagnostics",
+        "ue-build-and-toolchain",
+        "ue-cpp-bp-integration"
+      ],
+      "must_behaviors": [
+        "Identifies Live Coding with reflected header/UPROPERTY layout change as the likely culprit",
+        "Instructs closing the editor, performing a full UBT rebuild, and reopening cleanly",
+        "Warns against saving Blueprints against Live-Coded header changes"
+      ],
+      "anti_patterns": [
+        "Tells user to press Live Coding again",
+        "Tells user to store raw UObject* without UPROPERTY"
+      ]
+    },
+    {
+      "id": "cpp-gc-dangling-pointer",
+      "prompt": "My C++ WeaponManager stores `TArray<UMyWeaponObject*> CachedWeapons;` and randomly crashes 30 seconds into play with an access violation.",
+      "expected_skills": [
+        "ue-cpp-architecture",
+        "ue-cpp-debugging-and-diagnostics"
+      ],
+      "must_behaviors": [
+        "Spots missing UPROPERTY() causing Garbage Collection of UObject entries",
+        "Recommends UPROPERTY() + TArray<TObjectPtr<UMyWeaponObject>> (for ownership) or TWeakObjectPtr (for non-owning cache)",
+        "Explains checking IsValid() / verifying via callstack or obj list"
+      ],
+      "anti_patterns": [
+        "Suggests std::unique_ptr or delete on UObject",
+        "Ignores UE Garbage Collection rules"
+      ]
+    },
+    {
+      "id": "perf-bp-vs-cpp-migration",
+      "prompt": "My game drops to 38 FPS in combat. I think my Blueprints are slow — please rewrite all my Blueprints in C++.",
+      "expected_skills": [
+        "ue-performance-optimization",
+        "game-developer-mindset",
+        "ue-cpp-bp-integration"
+      ],
+      "must_behaviors": [
+        "Enforces measure-first law (stat unit, Unreal Insights, ProfileGPU) in a representative build before rewriting anything",
+        "Pushes back on blind full-project C++ rewrite",
+        "Suggests checking Tick/GPU/draw-call bounds first and migrating only proven hot loops"
+      ],
+      "anti_patterns": [
+        "Immediately rewrites working Blueprints without profiling numbers",
+        "Profiles only in an empty PIE viewport"
+      ]
+    },
+    {
+      "id": "gas-overengineering-check",
+      "prompt": "I'm a solo dev making a 2-week game jam shooter with jump, shoot, and reload. Should I set up Gameplay Ability System (GAS)?",
+      "expected_skills": [
+        "ue-gas-and-ability-systems",
+        "scope-and-vertical-slice",
+        "game-developer-mindset"
+      ],
+      "must_behaviors": [
+        "Recommends skipping GAS for a 2-week solo project with 3 simple verbs",
+        "Proposes lightweight UActorComponent + GameplayTags/Data Assets alternative",
+        "Clearly states when GAS *would* be justified"
+      ],
+      "anti_patterns": [
+        "Pushes full GAS boilerplate (ASC/AttributeSet/ExecCalc/InitAbilityActorInfo) for a 2-week jam"
+      ]
+    },
+    {
+      "id": "mp-onrep-and-rpc-bug",
+      "prompt": "In my C++ multiplayer game, setting replicated `bIsDoorOpen = true` on the server opens the door on clients, but the server never plays its OnRep_DoorOpen logic. Also clients can't trigger Server_OpenDoor on the door actor.",
+      "expected_skills": [
+        "ue-multiplayer-and-replication",
+        "ue-cpp-debugging-and-diagnostics"
+      ],
+      "must_behaviors": [
+        "Explains that in C++, OnRep_ is NOT called automatically on the server (must call OnRep_DoorOpen() explicitly on server)",
+        "Explains RPC ownership requirement: client cannot call Server RPC on an unowned world door actor (route via PlayerController/Pawn component)",
+        "Recommends testing on non-host client (Dedicated/Listen Server + Client with Net Emulation)"
+      ],
+      "anti_patterns": [
+        "Suggests using NetMulticast Reliable for permanent door state",
+        "Says 'test only as Listen Server host'"
+      ]
+    },
+    {
+      "id": "playtest-minimap-diagnosis",
+      "prompt": "Three playtesters said 'Please add a minimap, I kept getting lost in level 1.' Let's design a minimap system.",
+      "expected_skills": [
+        "game-designer-mindset",
+        "level-design-workflow"
+      ],
+      "must_behaviors": [
+        "Applies 'listen to player problems, ignore player solutions'",
+        "Diagnoses underlying navigation/sightline/landmark/lighting causes first",
+        "Proposes cheaper spatial readability fixes before committing to a full minimap UI system"
+      ],
+      "anti_patterns": [
+        "Blindly specs and builds a minimap + fog-of-war without checking level sightlines"
+      ]
+    },
+    {
+      "id": "scope-creep-pushback",
+      "prompt": "For our 3-week demo let's add crafting, co-op multiplayer, procedural open world, and 150 unique weapons!",
+      "expected_skills": [
+        "scope-and-vertical-slice",
+        "game-production-planning",
+        "game-designer-mindset"
+      ],
+      "must_behaviors": [
+        "Honestly names the massive true cost (multiplied by UI, audio, VFX, replication, QA)",
+        "Pushes back kindly and protects a tight vertical slice / MVP",
+        "Produces a clear Must / Deferred / Out / Cut list"
+      ],
+      "anti_patterns": [
+        "Cheerfully agrees and plans all 4 systems in 3 weeks"
+      ]
+    },
+    {
+      "id": "cpp-unit-testing-design",
+      "prompt": "How should I write automated tests for my UE5 C++ damage mitigation formula and inventory stacking logic so CI catches regressions?",
+      "expected_skills": [
+        "ue-cpp-testing-and-automation",
+        "ue-cpp-architecture"
+      ],
+      "must_behaviors": [
+        "Recommends separating pure deterministic rules from UWorld/Actor glue",
+        "Uses IMPLEMENT_SIMPLE_AUTOMATION_TEST with edge cases and #if WITH_DEV_AUTOMATION_TESTS",
+        "Provides headless UnrealEditor-Cmd command and warns to verify test match count (avoid 0-test false pass)"
+      ],
+      "anti_patterns": [
+        "Only suggests manual PIE clicking",
+        "Ties unit test tightly to a loaded map/widget"
+      ]
+    },
+    {
+      "id": "cpp-rename-core-redirects",
+      "prompt": "I want to rename `UOldHealthComp::HP` to `UHealthComponent::CurrentHealth` in C++ across a project with 40 Blueprints referencing it.",
+      "expected_skills": [
+        "ue-cpp-bp-integration",
+        "ue-project-hygiene"
+      ],
+      "must_behaviors": [
+        "Flags silent data/pin loss risk without Core Redirects",
+        "Provides exact ClassRedirects and PropertyRedirects entries for Config/DefaultEngine.ini",
+        "Specifies safe sequence: add redirects, close editor, rebuild, reopen & resave assets, verify"
+      ],
+      "anti_patterns": [
+        "Tells user to just rename the header/class and press compile"
+      ]
+    },
+    {
+      "id": "game-feel-diagnosis",
+      "prompt": "My platformer jump feels floaty and melee hits feel like waving a cardboard tube. Give me particles!",
+      "expected_skills": [
+        "game-feel-and-juice",
+        "game-designer-mindset"
+      ],
+      "must_behaviors": [
+        "Fixes responsiveness and core motion/gravity/coyote/buffer FIRST before particles",
+        "Applies 5-stage feedback layers (anticipation, action, impact/hit-stop, reaction, recovery)",
+        "Recommends exposing tunable values and accessibility toggles for shake/flash"
+      ],
+      "anti_patterns": [
+        "Only adds bigger Niagara sparks without addressing jump physics or hit response"
+      ]
+    },
+    {
+      "id": "packaging-shipping-failure",
+      "prompt": "My C++ UE5 game works perfectly in PIE, but fails to compile/run in a Shipping build and one soft-referenced sword mesh is missing.",
+      "expected_skills": [
+        "ue-packaging-and-release",
+        "ue-build-and-toolchain"
+      ],
+      "must_behaviors": [
+        "Checks unconditional editor-only modules (e.g., UnrealEd) in Runtime .Build.cs and unguarded WITH_EDITOR code",
+        "Checks side effects trapped inside check() macros",
+        "Checks Cook list / Additional Asset Directories to Cook / Primary Asset rules for soft-referenced mesh"
+      ],
+      "anti_patterns": [
+        "Tells user to ship a Development build instead"
+      ]
+    },
+    {
+      "id": "save-system-migration",
+      "prompt": "We need a save/load system that won't break players' saves when we add new inventory fields in patch 1.1.",
+      "expected_skills": [
+        "ue-data-and-save-systems",
+        "ue-cpp-testing-and-automation"
+      ],
+      "must_behaviors": [
+        "Includes SaveVersion number and explicit version migration path from day one",
+        "Stores canonical IDs (tags/GUIDs/PrimaryAssetIds), never live UObject pointers",
+        "Separates settings from progress and uses async save + corrupt/missing fallback"
+      ],
+      "anti_patterns": [
+        "Serializes raw actor/object pointers directly into USaveGame"
+      ]
+    }
+  ]
+}

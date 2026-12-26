@@ -1,0 +1,17 @@
+# C++ vs Blueprint vs Data Boundary Matrix
+
+Use this matrix as your default starting point for hybrid UE5 projects — override when team skill, prototype speed, or measured profiling demands it.
+
+| Feature / System | C++ Layer | Blueprint Layer | Data Layer | Why this split? |
+|---|---|---|---|---|
+| **Health & Damage** | `UHealthComponent`, clamping, death idempotency, replication, automation tests | Hit flash, SFX/VFX hookup, ragdoll trigger via `OnDamaged`/`OnDied` | Damage multiplier tables, armor curves, `GameplayTags` | Core invariant + MP safety + unit tests in C++; visceral feedback iterates fast in BP |
+| **Inventory & Items** | Slot array/map logic, stacking rules, weight limits, save serialization, replication | Drag-drop UI reactions, pickup glow/sound, equip mesh hookup | `UPrimaryDataAsset` per item (icon soft ref, stats, tags) | Serialization & dup-exploit prevention belong in C++; content scaling belongs in Data |
+| **Combat / Hit Detection** | Trace/overlap math, frame-window validation, server hit verification, GAS ExecCalc | AnimMontage hookups, trails, hit-stop feel tweaks, camera shake | Attack frames, knockback, damage numbers, stamina cost | Determinism, MP authority, and perf in C++; game feel iterates live in BP/Montages |
+| **Interaction System** | `UInteractableInterface`, `UInteractorComponent` query/priority, server validation | Door open timeline, chest lid anim, prompt widget styling | Interaction tags, prompt `FText`, cooldowns | Decoupled contract in C++; wildly varied one-off actors stay joyful in BP |
+| **Enemy AI** | Custom `BTTask`/`StateTree` evaluators, aggro-token manager subsystem, perception helpers | High-level BT/StateTree layout, unique boss visual phases, roar VFX | Enemy stats, telegraph timings, detection radii | Reusable math & fairness managers in C++; fast encounter tuning in visual trees/Data |
+| **UI / HUD / Menus** | `UUserWidget` base (`BindWidget`), view-model formatting, input routing, Common UI base | Layout, animations, colors, typography, icons, transitions | Localization StringTables, icon soft refs, theme styles | Zero brittle widget graphs in C++; artists/UI designers own look & motion in UMG |
+| **Save / Load** | `UGameInstanceSubsystem`, versioned `USaveGame`, migration, async write, error handling | Prompting save/load UI notifications, checkpoint VFX/SFX | Save slot config, version enum, default player profile | Silent save corruption kills shipped games — test and serialize cleanly in C++ |
+| **Camera & Controls** | Enhanced Input binding setup, custom `UCameraModifier` math if complex | Spring arm tweaks, FOV kicks, cinematic blends, hit shake assets | `IMC_`, `IA_`, sensitivity/curve floats | Core binding safety in C++; feel tuning stays instant in BP/Assets |
+| **Level Scripting** | Reusable trigger/volume/encounter manager base classes | Wiring specific doors, cutscenes, objectives inside a map | Encounter wave Data Assets, level config Data Asset | Prevents giant un-diffable Level Blueprint spaghetti while keeping designers empowered |
+| **Procedural Generation / Mass Sim** | Algorithms, spatial hashing, HISM/ISM batching, seeded RNG, tests | Exposed generation trigger button, material/mesh palette selection | Biome rules, prop weight tables, seed presets | 10x–100x faster in C++ and deterministically testable |
+| **Disposables / Game Jam Prototype** | Minimal (only if already faster for you) | Almost everything inside `/Game/Sandbox` | Simple structs/defaults | Optimize for learning speed; rewrite cleanly only if the idea wins |
