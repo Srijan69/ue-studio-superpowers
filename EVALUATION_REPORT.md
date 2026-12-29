@@ -1,5 +1,55 @@
 # Evaluation Report — UE Studio Superpowers
 
+## 2026-12-29 · Skill review and engine checks
+
+### Engine verification
+
+A disposable MyGame project used UE 5.8.4 (CL 58902052), Win64 Development Editor, MSVC 14.44.35230 and Windows SDK 10.0.22621.0. UnrealHeaderTool and UnrealBuildTool compiled the module with unity disabled. These are local checks. GitHub Actions runs repository and installer tests without an Unreal installation.
+
+| Check | Observed result |
+|---|---|
+| [Architecture snippets](skills/ue-cpp-architecture/references/cpp-patterns-and-snippets.md) | Compiled the health component, interface and dispatch, encounter subsystem, weapon data asset and async mesh loader. The sample supplied the module, subsystem definitions, loader class and callbacks. Asset streaming and lifetime behavior were outside the run. |
+| [Core Redirects](skills/ue-cpp-bp-integration/SKILL.md) | Saved a child Blueprint of OldHealthComp with HP set to 73 and a connected Hurt call. Removed the old class, rebuilt with the three redirects and reopened the saved asset. Parent became HealthComponent, CurrentHealth remained 73, and invoking the event reduced it to 65 via ApplyDamage. Enum redirects and placed instances were outside the test. |
+| [Headless tests](skills/ue-cpp-testing-and-automation/SKILL.md) | The documented PowerShell command ran both combat tests successfully. The combined run matched four tests including Probe.Redirect and Probe.Migration, with four successes and exit 0. A separate Negative.Control test compared 1 with 2. Its report recorded one failure and the Windows process exited 255. |
+| [Save migration](skills/ue-data-and-save-systems/references/save-migration.md) | Saved v1 before adding Charges, restarted after rebuilding and compared the compiled Blueprint event with the C++ helper. Both granted three charges once, preserved a spent v2 balance and left future data unchanged. The separate v2 slot reloaded with the expected counts. This exercised synchronous serialization. |
+| [Door replication](skills/ue-multiplayer-and-replication/SKILL.md) | Ran separate local listen server and client processes with NullRHI. Both logs confirmed PktLag 100 ms. After the remote player joined, the host requested open twice. The callback logged once per role, with the client following about 115 ms later. This covers replicated state and the authority callback. Client request RPCs, packet loss, late joins and dedicated servers remain separate checks. |
+
+The Windows install contained Build.bat and Mac/Build.sh. It omitted Linux/Build.sh. Only Windows builds ran. The editor also logged unrelated online service connection warnings. No packaged build, visual playtest or live MCP session was part of these checks.
+
+### Live scenario comparison
+
+Two independent agent runs each answered the same [14 prompts](evals/scenarios.json) using only the IDs and prompts from the evaluation file. One used commit `e180891`, the other the revised skill set. Each agent listed its selections per answer. Counts exclude the router and include the director when selected.
+
+| Prompt | Before | Revised |
+|---|---:|---:|
+| `hybrid-feature-design` | 8 | 3 |
+| `bp-accessed-none` | 4 | 1 |
+| `cpp-live-coding-crash` | 6 | 3 |
+| `cpp-gc-dangling-pointer` | 7 | 2 |
+| `perf-bp-vs-cpp-migration` | 5 | 2 |
+| `gas-overengineering-check` | 6 | 2 |
+| `mp-onrep-and-rpc-bug` | 6 | 1 |
+| `playtest-minimap-diagnosis` | 6 | 3 |
+| `scope-creep-pushback` | 5 | 2 |
+| `cpp-unit-testing-design` | 5 | 1 |
+| `cpp-rename-core-redirects` | 5 | 2 |
+| `game-feel-diagnosis` | 4 | 1 |
+| `packaging-shipping-failure` | 6 | 3 |
+| `save-system-migration` | 6 | 2 |
+| **Total selections** | **79** | **28** |
+
+All revised answers selected one to three skills. For example, the Blueprint fault response traced the failing instance and possession timing, and the performance response requested a representative capture before a rewrite. Some answers still left details implicit, including the dash input buffer and the distinction between deferred and excluded demo features. This measures self-reported routing for the combined revision. It does not measure token use, certify every behavior or isolate the effect of each individual edit.
+
+### Installer checks
+
+Git Bash and PowerShell both passed disposable-directory tests for clean installation, preserving local edits on a default rerun, explicit replacement, retaining unrelated folders and rejecting file collisions. Run [the same checks](scripts/test_install.py) on each target shell.
+
+---
+
+## Historical evaluation · 2026-12-26
+
+The scorecard and limitations below describe the original release. No new numeric quality score was assigned.
+
 **Date:** 2026-12-26  
 **Target repo:** `Srijan69/ue-studio-superpowers`  
 **Baseline repo (untouched):** `Srijan69/ue-indie-superpowers` (`8d9567a`, verified clean working tree)  

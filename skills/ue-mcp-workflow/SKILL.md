@@ -1,6 +1,6 @@
 ---
 name: ue-mcp-workflow
-description: Use whenever inspecting or modifying an Unreal Engine project through an Unreal MCP server, especially when coordinating live editor asset edits alongside C++ source code changes.
+description: Use for live Unreal Editor inspection or edits via MCP. Skip source-only work.
 ---
 
 # UE MCP Workflow
@@ -25,7 +25,7 @@ MCP puts your hands inside a live Unreal Editor containing real work. Operate li
 ## Coordinating MCP with C++ source edits
 
 - **Never save Blueprints referencing broken/stale hot-reloaded C++ classes.**
-- If you change C++ headers (`UCLASS`, `USTRUCT`, `UENUM`, `UPROPERTY`, `UFUNCTION`), `.Build.cs`, or module structure: **save dirty editor assets first**, close the editor (or ask the user to), perform a full UBT build, reopen the editor, *then* resume MCP edits.
+- If you change C++ headers (`UCLASS`, `USTRUCT`, `UENUM`, `UPROPERTY`, `UFUNCTION`), `.Build.cs`, or module structure: **protect unsaved work first** (save only authorized changes and resolve unrelated dirty packages with the user), close the editor (or ask the user to), perform a full UBT build, reopen the editor, *then* resume MCP edits.
 - If renaming/removing reflected C++ types or properties, add **Core Redirects** (`DefaultEngine.ini`) *before* opening and resaving affected Blueprints/maps (`ue-cpp-bp-integration`).
 
 ## After every change
@@ -34,6 +34,14 @@ MCP puts your hands inside a live Unreal Editor containing real work. Operate li
 - Read the Output Log / Message Log.
 - Test in PIE if available; otherwise explicitly mark **"unverified — manual test required"** and give exact steps.
 - Maintain a clear **change log**.
+
+## Confirm each batch and recover interrupted edits
+
+Before editing, record the project, map, package paths, pre-existing dirty packages and the exact change expected. Compile first. Save only the intended packages when safe, check each save result and query dirty state again. Re-read the edited fields or connections. A successful compile or an in-memory graph alone cannot establish persistence. Check the file or source control diff where available. For high-risk edits, reopen from disk when safe. Report persistence as unverified if the tools cannot confirm it.
+
+After a timeout, failed call or disconnect, stop dependent writes. A request may still finish. Wait for the editor to settle, reconnect and confirm the project and map. After a crash, reconcile recovered and on-disk versions with any unsaved user work before resuming. Read the actual asset again. If complete, verify it. If partial, apply only missing steps. If state is ambiguous, preserve it and resolve the conflict before retrying.
+
+**Example** — Adding `BPC_Interactor` to `BP_Player` times out. Re-read the component tree, including inherited components, and the input graph. If the component exists once but the `IA_Interact` link is absent, wire just that link. Compile, check the new log entries, save the intended package, confirm it is clean and read back the link. Test one press produces one interaction.
 
 ## When MCP cannot do something
 

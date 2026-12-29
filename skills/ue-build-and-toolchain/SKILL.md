@@ -1,6 +1,6 @@
 ---
 name: ue-build-and-toolchain
-description: Use when working with UE5 .Build.cs or .Target.cs files, Unreal Build Tool (UBT), Unreal Header Tool (UHT), Live Coding vs full builds, plugins vs game modules, compile-time hygiene, PCH/IWYU, Unreal Automation Tool (RunUAT), or CI build pipelines.
+description: Use for UBT, UHT, modules, build scripts and Live Coding decisions. Use packaging guidance for cooking.
 ---
 
 # UE5 Build and Toolchain
@@ -41,11 +41,27 @@ Knowing how UE5 builds saves hours of mysterious errors, broken Blueprints, and 
 
 ## 5. Building from command line (UBT & UAT)
 
-Build Editor target (adapt platform `Win64`/`Linux`/`Mac`):
-```bash
-"$UE_ROOT/Engine/Build/BatchFiles/Build.sh" MyGameEditor Linux Development -Project="$(pwd)/MyGame.uproject" -WaitMutex -FromMsBuild
+From the project root, set `UE_ROOT` to the folder containing `Engine`. Substitute your actual Editor target and project filename. Check the platform wrapper exists in that engine distribution and verify the host SDK before building.
+
+**Windows PowerShell**
+
+```powershell
+& "$env:UE_ROOT\Engine\Build\BatchFiles\Build.bat" MyGameEditor Win64 Development "-Project=$((Resolve-Path .\MyGame.uproject).Path)" -WaitMutex
 ```
-(On Windows, use `Build.bat` and `Win64`.)
+
+**Linux Bash**
+
+```bash
+bash "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" MyGameEditor Linux Development -Project="$PWD/MyGame.uproject" -WaitMutex
+```
+
+**macOS shell**
+
+```bash
+bash "$UE_ROOT/Engine/Build/BatchFiles/Mac/Build.sh" MyGameEditor Mac Development -Project="$PWD/MyGame.uproject" -WaitMutex
+```
+
+Windows installations may omit the Linux wrapper. Check the native host installation before using a command from another platform.
 
 Package/Cook/Build via UAT (`RunUAT`):
 ```bash

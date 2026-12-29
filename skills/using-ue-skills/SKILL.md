@@ -1,28 +1,20 @@
 ---
 name: using-ue-skills
-description: Use at the start of any conversation about Unreal Engine, Blueprints, C++, game design, or game development, before any response, clarifying question, or action. Routes to the matching mindset, process, Blueprint, C++, hybrid, gameplay, testing, and delivery skills.
+description: Use for selecting UE5 skills when routing is unclear. Skip simple questions and tiny fixes.
 ---
 
 # Using the UE Studio Skills
 
-You have a complete library of skills for building Unreal Engine 5 games with **Blueprints, C++, or a hybrid of both**, guided by a real professional game designer and game developer mindset. Check them before acting, every time.
+Choose one primary skill for the current task and at most two helpers for concrete gaps. Simple questions and tiny fixes can skip routing and planning.
 
-## The rule
-
-**If there is even a 1% chance a skill applies to what you are about to do, read it and follow it first.** This applies before asking clarifying questions, before inspecting the project, before writing a line of C++, and before touching a Blueprint.
-
-## Instruction priority
-
-1. The user's explicit instructions (direct requests, `AGENTS.md`, `CLAUDE.md`). If the user says "skip the design phase" or "prototype it quickly", follow them.
-2. These skills.
-3. Your default habits.
+The router is an index. Pick the row that matches the outcome the user needs now. Revisit the table when that outcome changes. A linked skill is optional context, never a chain to load in full. Respect the user's scope, project conventions and existing approvals. Always verify changes and protect unsaved work, even on the short path.
 
 ## Routing table
 
 ### Mindset & big picture
 | Situation | Skill |
 |---|---|
-| Broad game-dev request, overall operating loop, BP+C++ direction | `ue-pro-game-dev` |
+| Coordinating a playable slice across design, engineering and production | `ue-pro-game-dev` |
 | Player psychology, meaningful choices, pillars, fun diagnosis, playtest interpretation | `game-designer-mindset` |
 | Engineering trade-offs, prototype vs production, tech debt, invariants, shipping judgment | `game-developer-mindset` |
 
@@ -79,30 +71,11 @@ Put each piece where it has the highest leverage:
 - **Blueprint:** composition, visual wiring, animation/UI presentation, designer-owned gameplay orchestration, camera/VFX/audio hookups, fast prototypes.
 - **Data (Data Assets / Tables / Curves / Tags):** numbers, tuning knobs, item/enemy/ability definitions, balance curves, state labels.
 
-If the project is explicitly Blueprint-only, stay Blueprint-first and only propose C++ when justified. If it is C++ or hybrid, use `ue-cpp-bp-integration` on every feature.
+Respect the existing project type and check version-sensitive APIs against the installed engine.
 
-## Workflow order
+## Examples
 
-Process and mindset first, then implementation, then verification:
-- **Build a feature:** `game-brainstorming` (+ `game-designer-mindset`) → `scope-and-vertical-slice` → `ue-cpp-bp-integration` (if hybrid/C++) → `ue-writing-plans` → `ue-executing-plans` → `ue-verification-and-playtesting`.
-- **Fix a Blueprint bug:** `blueprint-debugging` → `ue-verification-and-playtesting`.
-- **Fix a C++ bug or build error:** `ue-cpp-debugging-and-diagnostics` (+ `ue-build-and-toolchain`) → `ue-cpp-testing-and-automation` (regression test) → `ue-verification-and-playtesting`.
-- **Optimize performance:** `ue-performance-optimization` (measure first!) → targeted BP/C++ fix → re-measure.
-
-## Rigid vs flexible
-
-- **Rigid skills** (`blueprint-debugging`, `ue-cpp-debugging-and-diagnostics`, `ue-verification-and-playtesting`, `ue-mcp-workflow`, `ue-build-and-toolchain`): follow strictly.
-- **Flexible skills** (design, mindset, level design, feel): adapt depth to team size, tier, and milestone.
-
-## Red flags: you are rationalizing
-
-| Thought | Reality |
-|---|---|
-| "It's just a quick Blueprint/C++ change" | Small choices become structural coupling. Check the skill. |
-| "Let me inspect or edit first, then read the skill" | Skills govern *how* to inspect, ask, and build. Read first. |
-| "Blueprint is always better" / "C++ is always better" | Dogma breaks teams. Match the layer to the tool. |
-| "I remember that UE5 API/macro" | Engine APIs shift across 5.x releases. Verify headers/version. |
-| "Players asked for feature X, so let's build X" | Diagnose the player *problem* before accepting their *solution*. |
-| "I'll add tests / playtest at the end" | Bugs compound across BP and C++ boundaries. Verify each slice. |
-| "It should compile / looks fine" | Without editor/compiler access, mark explicitly unverified and give exact commands. |
-| "Live Coding worked, so headers are fine" | Reflected layout changes via Live Coding corrupt editor state. Restart & rebuild. |
+- A missing Blueprint reference starts with `blueprint-debugging`. Add `ue-mcp-workflow` if inspecting the live graph.
+- A new hybrid mechanic starts with `game-brainstorming`. For trade-offs add `game-designer-mindset` and `ue-cpp-bp-integration` only if needed.
+- A crash after a reflected field edit starts with `ue-cpp-debugging-and-diagnostics`. Check rebuild safety in `ue-build-and-toolchain`.
+- A request to rewrite slow gameplay starts with `ue-performance-optimization`. Profile first, change the measured bottleneck, then repeat the capture.

@@ -1,6 +1,6 @@
 ---
 name: blueprint-debugging
-description: Use when encountering any runtime bug, crash, Accessed None, failed Cast, dead input, broken overlap, AI stall, invisible widget, or PIE-vs-packaged mismatch in Unreal Engine 5 Blueprints. Use before proposing any fix.
+description: Use for Blueprint runtime faults, Accessed None and execution order. Route native crashes to C++ diagnostics.
 ---
 
 # Blueprint Debugging
@@ -20,6 +20,10 @@ Random graph tweaks waste hours and bury the real root cause.
 5. **Fix at the root, verify the repro passes, write a regression check, and strip all `[DBG]` nodes.**
 
 If three honest attempts fail, **stop**: the architecture, ownership model, or core assumption is likely wrong. Escalate and discuss with the user.
+
+## Read evidence through MCP
+
+Discover the available log and graph readers. Filter new Output Log entries to the failing PIE session and instance. Capture the first runtime error, asset path, graph and node. Read that graph and trace both the execution wire and the failing value back to its writer. Compare the writer and reader order on the same instance. If runtime values are unavailable, use the Blueprint debugger's instance filter, breakpoint and pin watch. Repeat the repro and check fresh log lines after the fix.
 
 ## Common UE5 Blueprint culprits (check early)
 

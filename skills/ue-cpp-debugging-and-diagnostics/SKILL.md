@@ -1,6 +1,6 @@
 ---
 name: ue-cpp-debugging-and-diagnostics
-description: Use when diagnosing UE5 C++ crashes, access violations, assertions (check/ensure/verify), GC leaks, dangling pointers, Live Coding corruption, UHT/UBT/linker errors, or unexpected native runtime behaviour. Use before proposing any fix.
+description: Use for C++ crashes, assertions, GC faults or compiler and linker errors. Exclude Blueprint-only faults.
 ---
 
 # UE5 C++ Debugging and Diagnostics
@@ -46,7 +46,7 @@ If three attempts fail, **stop and rethink the ownership/lifecycle model** with 
 
 - **Null / dangling `UObject*`:** raw pointer member missing `UPROPERTY()` → garbage collected; or non-owning pointer not wrapped in `TWeakObjectPtr`. Check `IsValid(Ptr)` before use.
 - **Accessing `GetWorld()` in constructor:** CDO runs before any world exists! Move runtime lookup to `BeginPlay()` or `Initialize()`.
-- **Live Coding ghost crashes:** edited a `.h` (`UPROPERTY`/layout/constructor) and pressed `Ctrl+Alt+F11` instead of closing editor and rebuilding cleanly. Always test a suspected ghost bug after a clean editor restart rebuild!
+- **Crash after a reflected header change** — avoid saving affected Blueprints. Follow the [Live Coding and full build decision table](../ue-build-and-toolchain/SKILL.md) and retest in a fresh editor.
 - **`LNK2019` unresolved external:** forgot module dependency in `*.Build.cs`, forgot `MYGAME_API` on exported class/struct, declared a `UFUNCTION` / `virtual` method without defining it in `.cpp`, or forgot `_Implementation` suffix on a `BlueprintNativeEvent`.
 - **`.generated.h` errors:** `#include "MyClass.generated.h"` isn't the **last** include, or missing `GENERATED_BODY()`, or mismatched file name vs class name.
 - **Circular header includes:** two `.h` files `#include` each other → forward-declare in `.h`, include in `.cpp`.

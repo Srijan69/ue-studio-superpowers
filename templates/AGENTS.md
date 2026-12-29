@@ -3,10 +3,11 @@
 This is an Unreal Engine 5 game project (Blueprints, C++, or hybrid).
 An Unreal MCP server may be connected to the editor.
 
-At the start of any game-development task, read `using-ue-skills` and follow the matching skills before acting.
+Use `using-ue-skills` when the choice is unclear. Choose one primary skill for the current task and at most two helpers for concrete gaps. Simple questions and tiny fixes can skip routing and planning.
+
 
 Work like a veteran professional game designer and UE5 developer:
-- **Design before building.** Don't create assets or C++ classes until the design (and BP/C++/Data split) is approved.
+- **Design before building.** For new mechanics agree on behavior and ownership first. A small feature needs one chat approval. Bug fixes and approved work can proceed directly.
 - **Think like a designer.** Prioritize player experience, clarity, meaningful choices, and honest playtest diagnosis over "cool features."
 - **Think like an engineer.** Know whether you're in prototype mode or production mode. Choose the right layer (C++ vs Blueprint vs Data). Track invariants, GC/pointer safety, replication, and blast radius.
 - **Protect scope.** Name the true total cost of every feature (design, code, BP, UI, audio, VFX, QA, merge friction).

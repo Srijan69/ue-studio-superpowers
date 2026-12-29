@@ -1,6 +1,6 @@
 ---
 name: ue-cpp-bp-integration
-description: Use when deciding what belongs in C++ vs Blueprint vs Data, exposing C++ classes/functions/properties/events to Blueprints, refactoring reflected C++ types safely with Core Redirects, or managing the hybrid BP+C++ boundary in Unreal Engine 5.
+description: Use for C++ and Blueprint boundaries, reflected API exposure and Core Redirects. Skip native-only logic.
 ---
 
 # UE5 C++ & Blueprint Integration (Hybrid Architecture)
@@ -52,7 +52,12 @@ Renaming or removing a reflected C++ `UCLASS`, `USTRUCT`, `UENUM`, `UPROPERTY`, 
 +EnumRedirects=(OldName="/Script/MyGame.EOldState",NewName="/Script/MyGame.ECombatState")
 ```
 
-Process: add redirects → rebuild C++ with editor closed → open editor → resave affected Blueprints/maps (or run resave commandlet) → verify in PIE → remove old redirects only once *all* branches/assets are migrated.
+The reflected class name omits the `U` prefix. For this combined rename, both member redirects use the **new** owner. Keep compatible field types and function signatures. For a changed signature, supply a compatible wrapper or migrate the pins explicitly.
+
+1. Record nondefault values and a representative connected call. Back up affected assets and close the editor.
+2. Add the redirects alongside the source rename, update native callers and rebuild the Editor target.
+3. Reopen a sample child before any bulk resave. Check its parent, overrides and pins, compile it, then execute the call. Stop if anything reset. In a UE 5.8.4 sample, an HP override of 73 survived and a call with damage 8 left 65.
+4. Verify remaining assets and placed instances, resave, reopen and test in PIE. Retain redirects while supported branches, saves or assets may still use old names.
 
 ## Live Coding vs full rebuild (the boundary trap)
 

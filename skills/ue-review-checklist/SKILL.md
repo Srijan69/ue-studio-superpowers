@@ -1,6 +1,6 @@
 ---
 name: ue-review-checklist
-description: Use when reviewing, auditing, critiquing, or giving feedback on UE5 Blueprints, C++ code, BP/C++ boundaries, multiplayer systems, levels, UI, game designs, or full projects — or when receiving review feedback and deciding how to respond.
+description: Use for targeted UE5 audits and review feedback. Skip ordinary implementation.
 ---
 
 # UE5 Review Checklist
@@ -11,7 +11,7 @@ Great reviews are **specific, evidence-based, prioritized by real impact, and ac
 
 1. Confirm design intent, milestone stage (**prototype vs production!**), target platform, and team constraints.
 2. **Inspect the actual files/assets** (read `.h`/`.cpp`/`.Build.cs`, inspect BPs/maps via MCP) — never review purely from descriptions.
-3. Audit the relevant categories below.
+3. Use only sections that match the change and its dependencies. For example, a focus fix needs UI and verification checks. A reflected rename needs C++, the Blueprint boundary, affected data and regression checks. State the review scope.
 4. Report grouped by severity with **why it matters to the player or team** and concrete fixes.
 
 ## Audit checklist

@@ -1,6 +1,6 @@
 ---
 name: ue-cpp-testing-and-automation
-description: Use when writing, running, or designing automated tests for Unreal Engine 5 C++ or hybrid systems — including UE Automation Tests, Functional Tests, headless CI runs via UnrealEditor-Cmd, testable architecture, and regression tests for fixed bugs.
+description: Use for UE automation tests, regression coverage and headless CI. Use playtesting for subjective feel.
 ---
 
 # UE5 C++ Testing and Automation
@@ -30,19 +30,19 @@ Manual PIE testing alone breaks down fast once you have real C++ systems. Fast a
 
 ## 3. Running tests headless (CLI / CI)
 
-Check your UE install path (`UE_ROOT`) and project path:
+From the project directory in Windows PowerShell, point `UE_ROOT` at the folder containing `Engine`. Choose a fresh report path for each run.
 
-```bash
-"$UE_ROOT/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" \
-  "$(pwd)/MyGame.uproject" \
-  -ExecCmds="Automation RunTests MyGame.; Quit" \
-  -unattended -nopause -nosplash -NullRHI \
-  -ReportExportPath="$(pwd)/Saved/TestReports" \
-  -log
+```powershell
+$report = Join-Path $PWD ("Saved/TestReports/" + [guid]::NewGuid())
+& "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" `
+  "$PWD\MyGame.uproject" "-ExecCmds=Automation RunTests MyGame.Combat.; Quit" `
+  -unattended -nopause -nosplash -NullRHI -nosound "-ReportExportPath=$report"
+if ($LASTEXITCODE -ne 0) { throw "Automation exited with $LASTEXITCODE" }
+$result = Get-Content -LiteralPath "$report/index.json" -Raw -ErrorAction Stop | ConvertFrom-Json
+if ($result.failed -or $result.succeeded -ne 2) { throw "Expected two passing combat tests" }
 ```
 
-(On Linux, replace `Win64/UnrealEditor-Cmd.exe` with `Linux/UnrealEditor-Cmd`; on macOS, use `Mac/UnrealEditor-Cmd`.)
-Always inspect the exit code **and** the generated test report / log — check that the expected number of tests actually ran (0 matched tests is a silent false pass!).
+The [two combat examples](references/test-patterns.md) passed with this command on UE 5.8.4 Win64. A separate deliberate assertion failure returned process exit code 255 on that build. Adjust the filter and expected names/count together. Fail CI on missing reports, unexpected states, skipped cases or zero matches. Check the log and the individual test paths. Use a rendering-enabled run for visual checks. On other hosts, locate the editor executable in that distribution and adapt the shell quoting.
 
 ## 4. Regression test workflow for bugs
 
@@ -61,4 +61,4 @@ When fixing any C++ logic bug (`ue-cpp-debugging-and-diagnostics`):
 
 ## References
 
-- `references/test-patterns.md`: concrete `IMPLEMENT_SIMPLE_AUTOMATION_TEST` example, testable pure-logic extraction, and regression test template.
+- `references/test-patterns.md` contains runnable combat test bodies and a pure damage helper. The health example needs the [component implementation](../ue-cpp-architecture/references/cpp-patterns-and-snippets.md).

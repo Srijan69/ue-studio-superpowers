@@ -1,6 +1,6 @@
 ---
 name: level-design-workflow
-description: Use when designing, building, blocking out, reviewing, or shipping any level, map, encounter, or world space in Unreal Engine, from a quick greybox to a full AA/AAA-style production pipeline. Covers level briefs and LDDs, paper design, metrics, whitebox, pacing, encounter and arena design, gating, open-world zoning, art/lighting handoff, optimization, playtests, milestone gates, and level reviews. Use it whenever the user mentions level design, map layout, greybox, blockout, flow, pacing, encounters, arenas, open world, LDD, or wants a level made "like a pro studio".
+description: Use for level layout, whiteboxing, spatial reviews and playtests. Skip isolated actor logic.
 ---
 
 # Level Design Workflow (Studio Grade)
@@ -64,6 +64,16 @@ Details, deliverables, checklists and milestone mapping: `references/pipeline-an
 How to apply each one, with Unreal specifics and pitfalls: `references/frameworks-catalog.md`.
 
 ## Procedures
+
+Open one reference for the active procedure. Switch references only when the task changes.
+
+| Current task | Reference |
+|---|---|
+| A. Brief, metrics or paper design | [Templates](references/templates-and-checklists.md) |
+| A. Implement a whitebox or debug the map | [Unreal implementation](references/unreal-implementation.md) |
+| B. Review or playtest | [Review protocol](references/review-and-playtest.md) |
+| C. Analyze a reference and adapt its spatial principles | [Frameworks](references/frameworks-catalog.md) |
+| D. Schedule production and approval gates | [Pipeline](references/pipeline-and-gates.md) |
 
 ### A. "Design / build me a level"
 

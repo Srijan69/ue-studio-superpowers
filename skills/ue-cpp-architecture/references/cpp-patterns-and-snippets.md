@@ -249,6 +249,12 @@ public:
 
 void UMyLoaderComponent::RequestWeaponMesh(TSoftObjectPtr<USkeletalMesh> SoftMesh)
 {
+    if (StreamableHandle.IsValid())
+    {
+        StreamableHandle->CancelHandle();
+        StreamableHandle.Reset();
+    }
+
     if (SoftMesh.IsNull())
     {
         return;
@@ -258,11 +264,6 @@ void UMyLoaderComponent::RequestWeaponMesh(TSoftObjectPtr<USkeletalMesh> SoftMes
     {
         OnMeshReady(AlreadyLoaded);
         return;
-    }
-
-    if (StreamableHandle.IsValid())
-    {
-        StreamableHandle->CancelHandle();
     }
 
     FStreamableManager& Streamable = UAssetManager::GetStreamableManager();
@@ -288,4 +289,4 @@ void UMyLoaderComponent::RequestWeaponMesh(TSoftObjectPtr<USkeletalMesh> SoftMes
 }
 ```
 
-Store `TSharedPtr<FStreamableHandle> StreamableHandle;` as a member and call `StreamableHandle->CancelHandle()` before resetting it in `EndPlay` (dropping the handle only releases its keep-alive reference; it does not cancel an in-flight load by itself). If multiple concurrent loads may overlap, track handles in a `TMap`/`TArray` instead of overwriting a single handle.
+For latest-request-wins behavior, cancel the previous request even when the next mesh is already loaded or null. Store `TSharedPtr<FStreamableHandle> StreamableHandle;` as a member and call `StreamableHandle->CancelHandle()` before resetting it in `EndPlay` (dropping the handle only releases its keep-alive reference; it does not cancel an in-flight load by itself). If multiple concurrent loads may overlap, track handles in a `TMap`/`TArray` instead of overwriting a single handle.

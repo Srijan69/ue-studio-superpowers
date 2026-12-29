@@ -1,6 +1,6 @@
 ---
 name: gameplay-ai-design
-description: Use when designing, implementing, or debugging enemy AI, NPCs, companions, or autonomous agents in Unreal Engine 5 — including FSMs, Behavior Trees, Blackboards, EQS, StateTree, AI Perception, navigation, aggro fairness, and hybrid C++/BP AI tasks.
+description: Use for NPC behavior, perception, Behavior Trees and StateTree. Exclude general level layout.
 ---
 
 # Gameplay AI Design
@@ -27,6 +27,8 @@ Game AI exists to create **fun, readable, fair challenges** — not to outsmart 
 - **Counterplay & recovery:** every dangerous attack has a legible evade/block/interrupt and a punish window.
 - **Predictable first, surprising later:** teach an enemy's pattern before adding feints or variants.
 - **Tune through Data Assets:** reaction time, speed, aggro cost, telegraph windows, HP/damage live in data, not hidden nodes.
+
+For comparable guard implementations, see [Behavior Tree and StateTree examples](references/guard.md).
 
 ## Debugging AI in UE5
 

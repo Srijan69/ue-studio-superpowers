@@ -1,6 +1,6 @@
 ---
 name: ue-cpp-architecture
-description: Use when writing, designing, or refactoring Unreal Engine 5 C++ code — including UCLASS/UPROPERTY/UFUNCTION/USTRUCT/UENUM reflection, garbage-collection-safe pointers (TObjectPtr, TWeakObjectPtr, TSoftObjectPtr), Subsystems, Actor Components, UInterfaces, delegates, module layout, IWYU, and const-correct UE5 C++ standards.
+description: Use for UE5 C++ class design, GC, pointers, delegates and subsystems. Use diagnostics for crashes.
 ---
 
 # UE5 C++ Architecture
@@ -94,4 +94,4 @@ Prefixes: `A` (Actor), `U` (UObject/Component/Subsystem), `F` (Struct/plain type
 
 ## References
 
-- `references/cpp-patterns-and-snippets.md`: verified UE5 C++ patterns (ActorComponent with delegate, `UWorldSubsystem`, `UInterface`, `UPrimaryDataAsset`, async soft loading).
+- `references/cpp-patterns-and-snippets.md`: UE 5.8.4 Win64 compile-checked examples with surrounding module code (ActorComponent with delegate, `UWorldSubsystem`, `UInterface`, `UPrimaryDataAsset`, async soft loading).
