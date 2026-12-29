@@ -1,13 +1,15 @@
 ---
 name: ue-project-hygiene
-description: Use when setting up a new Unreal Engine 5 project, naming/organizing assets or C++ Source folders, configuring Git LFS or Perforce, fixing redirectors, cleaning up test files, or enforcing team conventions.
+description: Use for project naming, layout, source control and asset cleanup. Use integration guidance for reflected renames.
 ---
 
 # UE5 Project Hygiene
 
 A tidy project compiles faster, breaks less, merges cleaner, and lets new teammates (and future-you) move immediately.
 
-## Naming conventions (follow existing project rules first)
+## Naming conventions
+
+Project naming rules take priority. Use the examples below only where the project has no convention.
 
 ### Blueprint & Content asset prefixes
 `BP_` Blueprint · `BPI_` interface · `BPC_` component · `WBP_` widget · `ABP_` anim BP · `AM_` montage · `BS_` blend space · `BT_`/`BB_` behavior tree/blackboard · `ST_` StateTree · `DA_` data asset · `DT_` data table · `CT_` curve table · `E_` enum · `S_` struct · `IA_` input action · `IMC_` mapping context · `M_`/`MI_` material/instance · `MF_` material function · `T_` texture (`_D`, `_N`, `_ORM`, `_E`) · `SM_`/`SK_` static/skeletal mesh · `NS_` Niagara · `MS_` MetaSound · `SC_` sound cue · `L_` level.

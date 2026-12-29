@@ -1,6 +1,6 @@
 ---
 name: scope-and-vertical-slice
-description: Use when estimating, sizing, or adding features, when an idea feels too big, when planning a prototype or vertical slice, or when deciding what to cut to keep a UE5 Blueprint/C++ game shippable.
+description: Use for feature costs, cuts and vertical slices. Leave milestone scheduling to game-production-planning.
 ---
 
 # Scope and Vertical Slice
@@ -40,7 +40,7 @@ Everything not required to prove those 5 points is deferred.
 ## Prioritizing & estimating
 
 - **MoSCoW:** **Must** / **Should** / **Could** / **Won't (this version)**. Musts should fit in ~60–70% of available time, protecting a 20–30% visible schedule buffer (plus ~10% for bugs, tuning, and integration).
-- Multiply optimistic first guesses by **2x–3x** for unfamiliar systems (and **3x–5x** for multiplayer, GAS, or custom physics/tools).
+- When there is no team history, use one rough multiplier on optimistic estimates as a starting hypothesis. Try **2x–3x** for unfamiliar systems (and **3x–5x** for multiplayer, GAS, or custom physics/tools).
 - Re-estimate with real velocity after the vertical slice.
 
 ## Output format

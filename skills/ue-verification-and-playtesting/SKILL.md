@@ -1,6 +1,6 @@
 ---
 name: ue-verification-and-playtesting
-description: Use before claiming any UE5 Blueprint, C++, level, UI, AI, multiplayer, or performance work is complete, fixed, working, or ready — and when planning or executing playtests. Requires fresh evidence from this session.
+description: Use for build evidence, PIE, multiplayer checks and player observation. Skip conceptual questions.
 ---
 
 # Verification and Playtesting
@@ -35,6 +35,17 @@ If the environment lacks Unreal Editor, compiler, or PIE access, say **"unverifi
 | Performance OK | `stat unit` / Insights / `ProfileGPU` numbers vs budget |
 | Save/load OK | Save → quit → relaunch → load → compare state (including old version migration if changed) |
 | Build OK | Packaged build (Dev/Shipping) launched and smoke-tested |
+
+## Collect evidence with the available tools
+
+Check the connected MCP server's actual capabilities first. Record the map, asset path, build and test window. Distinguish a requested operation from its observed result.
+
+| Claim | Evidence to collect | When unavailable |
+|---|---|---|
+| Blueprint compiles and persists | Compile the affected asset, inspect compiler messages, check its save result and dirty flag, then read back changed pins or values. | Ask for the Compile Results and a reopened asset check if editor access is missing. |
+| Gameplay works | Start PIE if exposed, trigger the repro, inspect the actual instance and new Output Log lines, then stop the session you started. | Give the map, input sequence and expected state for a manual run. A PIE launch alone proves startup. |
+| Native or network fix works | Run UBT or Automation through a supported runner or shell. Capture exit status, matched tests and per-role logs. | Mark missing configurations or remote-client checks unverified. |
+| Timing or navigation feels right | Capture footage or input timings if supported. | Have a player try the task without hints and record where they hesitate. Logs alone cannot judge feel. |
 
 ## Test matrix (pick what applies)
 

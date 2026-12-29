@@ -1,6 +1,6 @@
 ---
 name: ue-packaging-and-release
-description: Use when packaging, cooking, building via UAT/BuildCookRun, testing Development vs Shipping builds, setting up Steam/store releases, fixing packaged-only bugs, or running release checklists for Unreal Engine 5 (Blueprint and C++).
+description: Use for cooking, packaged builds and store release checks. Use build guidance for editor builds.
 ---
 
 # UE5 Packaging and Release
@@ -33,6 +33,8 @@ Main menu → settings (audio/graphics/controls/accessibility) → start new gam
 - **Multiplayer mismatch:** hardcoded `localhost`, missing Online Subsystem config, mismatched server/client build versions.
 
 ## Release readiness checklist
+
+Before submission, check the target platform's current official documentation and partner dashboard for SDK requirements, signing, package format, metadata, certification and review deadlines. Record the source, platform and check date. Flag account-only requirements you could not verify.
 
 - **Shipping build** soaked and tested end-to-end (plus Dedicated/Listen server build if MP).
 - Version number, build ID, git tag, debug symbols (`.pdb`/symbols) archived for crash symbolication!

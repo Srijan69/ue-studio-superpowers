@@ -1,6 +1,6 @@
 ---
 name: game-feel-and-juice
-description: Use when controls, camera, combat, movement, or interactions feel bad, floaty, unresponsive, flat, or unsatisfying, or when adding feedback, polish, hit-stop, screen shake, audio, particles, or animation timing in UE5 (Blueprint or C++).
+description: Use for movement response, camera comfort and impact feedback. Diagnose input failures separately.
 ---
 
 # Game Feel and Juice
@@ -25,15 +25,16 @@ Feel is the player's moment-to-moment experience of response. **Fix responsivene
 | Reaction | Show consequence | Target flinch/knockback, stagger bar, directional damage cue |
 | Recovery | Restore control gracefully | Settle pose, camera ease-out, UI settle |
 
-## Practical starting values (tune live — these are baselines, not gospel)
+## Starting points by genre
 
-- **Coyote time:** ~0.08–0.12 s
-- **Input buffering:** ~0.10–0.15 s
-- **Hit-stop:** ~0.03–0.08 s (longer for heavy finishers; brief target-only dilation avoids freezing the whole world in co-op!)
-- **Camera shake:** short, decaying, directional when possible
-- **FOV kick (sprint/dash):** +3° to +8° eased smoothly
-- **Screen flash:** very brief, low opacity, optional accessibility toggle
-- **UI feedback response:** < 0.2 s
+| Genre | Experiment | Observe in playtest |
+|---|---|---|
+| Precision platformer | Coyote time 80–120 ms and jump buffer 100–150 ms | Count missed edge jumps and unintended repeat jumps. Tune separately. |
+| Single-player melee action | Hit-stop 30–80 ms on a confirmed hit with a short directional shake | Can players identify contact and still time the next input? |
+| First-person action | Ease sprint FOV up by 3–8 degrees | Check comfort and aiming stability. Offer a zero setting. |
+| Menu-heavy strategy | Acknowledge input immediately and finish short feedback within 200 ms | Check whether players repeat commands because they missed confirmation. |
+
+Playtest before adopting any value. Vary one parameter at a time, compare against the original on target devices and record the result. Keep shake and flash optional.
 
 ## UE5 implementation notes (BP & C++)
 

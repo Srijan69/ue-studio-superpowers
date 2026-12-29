@@ -1,6 +1,6 @@
 ---
 name: blueprint-architecture
-description: Use when designing, building, or restructuring Unreal Engine 5 Blueprint classes, Actor Components, Blueprint Interfaces, Event Dispatchers, Enhanced Input wiring, Data Assets, soft references, and Blueprint graph hygiene.
+description: Use for Blueprint ownership, interfaces, components and graph design. For broken graphs use blueprint-debugging.
 ---
 
 # Blueprint Architecture
@@ -57,6 +57,8 @@ Avoid long cast chains to concrete Blueprint classes (`Cast To BP_PlayerCharacte
 
 - **Interaction:** `BPC_Interactor` traces/overlaps → checks `Does Implement Interface (BPI_Interactable)` → sends `Interact(Instigator)`. Each interactable owns its own response.
 - **Health:** `BPC_Health` (or C++ `UHealthComponent`) owns `CurrentHealth`/`MaxHealth`, `ApplyDamage`, and dispatches `OnDamaged`/`OnDied`. UI, audio, and VFX bind to dispatchers — zero polling.
+
+For the complete input, trace, interface, feedback and test sequence see [the interaction example](references/interaction.md).
 
 ## When to promote a piece to C++
 

@@ -1,6 +1,6 @@
 ---
 name: ue-writing-plans
-description: Use when turning an approved game design or technical design doc into a small-step implementation plan for Unreal Engine 5 using Blueprints, C++, or a hybrid of both, before modifying code or assets.
+description: Use for turning an agreed design into UE5 implementation steps. Skip direct edits and plan execution.
 ---
 
 # Writing UE Implementation Plans
@@ -27,6 +27,8 @@ Risks & Mitigations: (e.g., Live Coding header change, replication ownership, ha
 - Each task: **2–15 minutes**, one logical change, ends with an explicit verification command or PIE check.
 - Dependency order: **pure data/contracts → C++ core & tests → BP/Data composition → input/UI/feedback → playable checkpoint → polish/cleanup**.
 - Note clearly when a C++ task **changes headers/UCLASS/UPROPERTY layout** (requires closing editor + full build, NOT Live Coding).
+
+The sprint example below is **single-player**. In multiplayer, route intent through an owned character, validate sprint eligibility on the server and account for Character Movement prediction and correction. See [replication](../ue-multiplayer-and-replication/SKILL.md).
 
 ## Blueprint task template
 

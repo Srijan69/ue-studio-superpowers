@@ -1,6 +1,6 @@
 ---
 name: ue-performance-optimization
-description: Use when diagnosing low FPS, frame hitches, GC spikes, long load times, or high memory use, or when setting budgets and optimizing Blueprints, C++, materials, lighting, VFX, or packaged builds in Unreal Engine 5.
+description: Use for FPS drops, hitching, memory and measured UE profiling. Skip unmeasured rewrites.
 ---
 
 # UE5 Performance Optimization
@@ -14,7 +14,7 @@ Measure first, change **one** thing, measure again.
 ## Profiling workflow
 
 1. **Set target budget:** platform, resolution, target FPS (`60 FPS = 16.6 ms`, `30 FPS = 33.3 ms`, `120 FPS = 8.3 ms`), memory cap.
-2. **Baseline** in Standalone or Development packaged build in a worst-case gameplay moment (combat + AI + VFX).
+2. **Baseline** the same worst-case scene in Standalone or packaged Development. For a closer approximation to Shipping, repeat in packaged **Test** when the engine and platform support it. Confirm required stats and tracing are available. Keep build configuration, hardware, resolution and input sequence fixed for before/after comparisons. Confirm final performance in Shipping.
 3. **Identify the bound:** `stat unit` → compare **Frame**, **Game**, **Draw**, **GPU**. Attack the *largest* bound first.
 4. **Drill down:**
    - **CPU / Game Thread:** Unreal Insights (CPU Timing, Script/Blueprint trace events, Counters, Bookmarks), `stat game`, `stat tick`, `stat anim` (`-trace=cpu,frame,counters`).

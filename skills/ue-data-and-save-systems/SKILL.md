@@ -1,6 +1,6 @@
 ---
 name: ue-data-and-save-systems
-description: Use when designing data-driven systems (Data Assets, Data Tables, Curve Tables, Structs, Enums, Gameplay Tags), Asset Manager async loading, SaveGame architecture, save versioning/migration, settings separation, or Data Validation in Unreal Engine 5 (Blueprint or C++).
+description: Use for data assets, async loading, SaveGame schemas and migration. Use replication for live network state.
 ---
 
 # UE5 Data and Save Systems
@@ -35,6 +35,8 @@ Reference heavy meshes/textures/sounds via **soft pointers (`TSoftObjectPtr` / S
 5. **Async & safe moments:** write asynchronously (`AsyncSaveGameToSlot` in C++ or async BP node) at checkpoints/menus/throttled autosaves — consider writing to a backup slot or rolling slots to protect against crashes mid-write.
 6. **Handle failure gracefully:** missing, unreadable, or newer-version save files must show a clear user-facing message and safe fallback instead of silently crashing or overwriting the user's file!
 7. **Core Redirects** protect serialized properties if you rename fields in C++ (`ue-cpp-bp-integration`).
+
+For a concrete upgrade with failure and replay checks, see [v1 to v2 in Blueprint and C++](references/save-migration.md).
 
 ## 4. Save/Load test checklist
 

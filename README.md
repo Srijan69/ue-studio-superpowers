@@ -48,6 +48,8 @@ bash scripts/install.sh ~/.claude/skills
 bash scripts/install.sh /path/to/MyGame/.codex/skills
 ```
 
+Both installers check for conflicts before copying. If any matching skill folder exists, the installer lists it and exits without changing skills. Back up local edits first. To replace matching folders explicitly, run `bash scripts/install.sh --force` or `.\scripts\install.ps1 -Force`, keeping the same target argument if you supplied one. Unrelated folders stay in place.
+
 ### 3. Add project instructions
 
 Copy [`templates/AGENTS.md`](templates/AGENTS.md) (Codex / AGENTS-compatible) or [`templates/CLAUDE.md`](templates/CLAUDE.md) (Claude Code) into the root of your Unreal project.
@@ -57,7 +59,7 @@ Copy [`templates/AGENTS.md`](templates/AGENTS.md) (Codex / AGENTS-compatible) or
 Ask your agent inside your UE5 project:
 > "I want to add a stamina-based dash and parry mechanic to my action game. How should we design and split it between C++, Blueprints, and Data?"
 
-If it checks `using-ue-skills`, asks focused design/scope questions, proposes a clear BP/C++/Data split, and refuses to create files until you approve the design — it's working.
+Expect a focused design question, an explicit BP/C++/Data split and agreement on gameplay before implementation. The router is an index. A simple question or tiny fix can go straight to the relevant answer.
 
 ---
 
@@ -66,19 +68,19 @@ If it checks `using-ue-skills`, asks focused design/scope questions, proposes a 
 ### Mindset & Direction (3)
 | Skill | What it does |
 |---|---|
-| `ue-pro-game-dev` | Director skill unifying pro game design, BP+C++ UE5 engineering, operating loop, and definition of done |
+| `ue-pro-game-dev` | Coordinate design, engineering and delivery for a playable slice |
 | `game-designer-mindset` | MDA backwards, meaningful choices, sharp pillars, cognitive load, playtest root-cause diagnosis, killing darlings |
 | `game-developer-mindset` | Prototype vs production mode, invariants, blast radius, tech debt ledger, iteration speed, code review humility |
 
 ### Process & Entry (8)
 | Skill | What it does |
 |---|---|
-| `using-ue-skills` | Master router with workflow order, BP/C++/Data rule, and red-flag table |
-| `game-brainstorming` | Hard gate: design + BP/C++ split approved before any code or asset is created |
+| `using-ue-skills` | Choose one primary skill and up to two helpers. Skip routing for simple questions and tiny fixes |
+| `game-brainstorming` | Agree on a new design before building. Small features need one chat approval and no file. Skip bug fixes |
 | `scope-and-vertical-slice` | True cost check (BP, C++, UI, audio, VFX, MP, QA), MoSCoW, vertical slice, cut lists |
 | `game-design-docs` | Crisp GDD templates (Pitch, Mechanic, System, Level, Enemy, Encounter) + **Lite TDD** |
 | `ue-writing-plans` | Small-step plans with separate **Blueprint** and **C++** task templates & rebuild flags |
-| `ue-executing-plans` | Batched execution across UBT builds and MCP editor edits with checkpoints |
+| `ue-executing-plans` | Continue approved work between risk and playtest checkpoints |
 | `ue-mcp-workflow` | Safe live-editor MCP rules + coordinating editor asset saves with C++ header rebuilds |
 | `ue-verification-and-playtesting` | Fresh-evidence iron law across UBT, BP compile, Automation tests, PIE, Net PIE, and playtests |
 
@@ -113,7 +115,7 @@ If it checks `using-ue-skills`, asks focused design/scope questions, proposes a 
 |---|---|
 | `ue-performance-optimization` | Measure-first iron law, Unreal Insights, BP-vs-C++ profiling, draw calls, GPU, memory, GC/PSO hitches |
 | `ue-project-hygiene` | Asset + C++ naming, `Source/` & `Content/` layout, Git LFS/Perforce binary rules, redirectors, cleanup |
-| `game-production-planning` | Milestones, weekly playable outcomes, 2x–5x estimation, buffers, cut lists, risk register |
+| `game-production-planning` | Milestones, weekly reviews, capacity, cut lists and risk register |
 | `ue-review-checklist` | Severity-ranked audits across Design, BP, C++, Boundary, MP, Data, Tests, Levels, UI, Perf, Hygiene |
 | `ue-packaging-and-release` | Dev/Test/Shipping builds, cook coverage, C++ Shipping hygiene, symbols, PSO caching, store checklists |
 
@@ -121,7 +123,7 @@ If it checks `using-ue-skills`, asks focused design/scope questions, proposes a 
 
 ## Validation & Evaluation Harness 🧪
 
-This repository validates and evaluates itself rather than relying on vibes:
+Run the structural checks and installer tests from the repository root.
 
 ```bash
 # Structural, frontmatter, link, routing, README, and C++ snippet sanity checks
@@ -129,12 +131,13 @@ python3 scripts/validate_repo.py
 
 # Syntax-check and dry-test the installer
 bash -n scripts/install.sh
-bash scripts/install.sh /tmp/test-ue-skills
+python3 scripts/test_install.py bash
+# On Windows, run python scripts/test_install.py pwsh
 ```
 
 - [`evals/EVAL_RUBRIC.md`](evals/EVAL_RUBRIC.md) — 100-point rubric for judging skill quality, UE5 accuracy, mindset depth, and agent safety.
 - [`evals/scenarios.json`](evals/scenarios.json) — 14 realistic UE5 evaluation scenarios (BP, C++, hybrid, multiplayer, GAS, testing, performance, scope pushback, playtest misdiagnosis, Live Coding traps).
-- [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) — Independent judge critique, issues found & fixed, verification log, and final scorecard.
+- [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md) — UE 5.8.4 verification, live scenario comparison and historical scorecard.
 
 ---
 

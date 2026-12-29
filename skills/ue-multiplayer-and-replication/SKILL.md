@@ -1,6 +1,6 @@
 ---
 name: ue-multiplayer-and-replication
-description: Use when designing, building, reviewing, or debugging multiplayer Unreal Engine 5 features — including server authority, property replication, DOREPLIFETIME, RepNotify (OnRep_), RPCs (Server/Client/NetMulticast), ownership, relevancy, dormancy, prediction, and multi-client PIE testing.
+description: Use for UE networking, RPC ownership, RepNotify and latency testing. Skip local-only behavior.
 ---
 
 # UE5 Multiplayer and Replication
@@ -44,7 +44,10 @@ Networking cannot be bolted on at the end. Server authority, ownership, and repl
 ### Minimal C++ replication pattern
 
 ```cpp
-// In MyDoor.h
+// Public section of AMyDoor in MyDoor.h
+// Set bReplicates = true in the actor constructor.
+void SetDoorOpen_Server(bool bNewOpen);
+
 UPROPERTY(ReplicatedUsing=OnRep_DoorOpen)
 bool bIsDoorOpen = false;
 
@@ -71,9 +74,11 @@ void AMyDoor::SetDoorOpen_Server(bool bNewOpen)
 }
 ```
 
+Implement `OnRep_DoorOpen` to apply the current state idempotently. `SetDoorOpen_Server` is an authority-only helper, not a client RPC. Route requests through the owning controller or pawn and validate range and permissions there. For a dormant door, wake it or flush dormancy before changing replicated state.
+
 ## 4. Testing multiplayer (mandatory)
 
-Single-player PIE hides 90% of networking bugs! Test with:
+A local host can mask authority and ownership errors. Test with the following configurations.
 - **Play Mode:** `Play As Client` (Dedicated Server) **and** `Play As Listen Server`, with `Number of Players >= 2`.
 - **Network Emulation** (Editor Preferences → Play → Multiplayer Options): test with realistic latency (80–150 ms) and packet loss (1–5%).
 - Test **late-join**, **client disconnect/reconnect**, **simultaneous actions** (two players grabbing the same pickup!), and **non-host client** (listen server host has `HasAuthority() == true` and masks authority bugs!).
